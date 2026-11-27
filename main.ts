@@ -20,4 +20,11 @@
 /** The word my ex would use for me, one word (7 characters). */
 const line: string = "Blocked";
 
+// Round-2 revision (27 Nov 2026): the brief demands exactly one word,
+// so check that before printing instead of trusting the literal — a
+// guard the first version lacked.
+if (!/^\S+$/.test(line)) {
+  throw new Error("the entry must be exactly one word");
+}
+
 console.log(line);
